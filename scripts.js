@@ -30,26 +30,6 @@ applyTheme(getTheme());
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(getTheme());
 
-  // Fade main content in on load
-  const main = document.querySelector('main');
-  if (main) main.style.opacity = '1';
-
-  // Fade main out on internal nav link clicks, then navigate
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('http') || link.target === '_blank') return;
-    e.preventDefault();
-    const m = document.querySelector('main');
-    if (m) {
-      m.style.opacity = '0';
-      setTimeout(() => { window.location.href = href; }, 260);
-    } else {
-      window.location.href = href;
-    }
-  });
-
   // Insert a random fun fact from the encoded bank
   const factEl = document.querySelector('.fun-fact');
   if (factEl && factEl.dataset.facts) {

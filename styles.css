@@ -12,6 +12,11 @@
   --text-muted: #666;
   --text-faint: #999;
   --border: #e5e5e5;
+  color-scheme: light dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* Dark via data attribute (manual) */
@@ -21,6 +26,7 @@
   --text-muted: #888;
   --text-faint: #555;
   --border: #2a2a2a;
+  color-scheme: dark;
 }
 
 /* Dark via system preference (only when not manually overridden) */
@@ -37,6 +43,36 @@
 /* Base */
 html {
   font-size: 16px;
+  scrollbar-gutter: stable;
+}
+
+/* Page transitions — native cross-document view transitions.
+   The browser holds the old frame until the new page is ready, then
+   crossfades the content while the header stays fixed in place. */
+@view-transition {
+  navigation: auto;
+}
+
+header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: ease;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 body {
@@ -162,8 +198,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
-  opacity: 0;
-  transition: opacity 0.25s ease;
 }
 
 /* Bio */
